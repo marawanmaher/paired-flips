@@ -19,3 +19,5 @@ Change is (gains − losses) divided by the total number of cases. The exact tes
 Repeated variants from one scenario can be dependent. Do not enter those as independent observations. Define one binary outcome per independent family in advance or use a method that accounts for clustering. The [Who Said No? replication](https://github.com/marawanmaher/research/tree/main/studies/who-said-no/replication) illustrates how to handle multiple formats per family. This utility handles a single comparison without multiplicity adjustment.
 
 Maintained by [Marawan Maher Youssef](https://github.com/marawanmaher). Small synthetic examples of ambiguous scoring decisions are welcome in issues.
+
+[MIT license](LICENSE) · [Cite this software](CITATION.cff)
