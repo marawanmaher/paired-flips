@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this tool in research, please cite the software."
+title: "Paired Flips"
+type: software
+authors:
+  - family-names: Youssef
+    given-names: Marawan Maher
+repository-code: "https://github.com/marawanmaher/paired-flips"
+date-released: 2026-12-23
