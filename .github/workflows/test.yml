@@ -1,0 +1,21 @@
+name: Check paired tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - name: Reproduce the primary Study 3 comparison
+        run: |
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/marawanmaher/research/study-1.0/studies/who-said-no/replication/episodes.csv -o episodes.csv
+          python3 study_example.py episodes.csv > study3.csv
+          python3 flips.py --grouped study3.csv | tee result.txt
+          grep -Fx 'Cases 108 | gains 0 | losses 10' result.txt
+          grep -Fx 'Groups 36 | nonzero changes 10' result.txt
+          grep -Fx 'Exact two-sided group sign-flip p 0.001953125' result.txt
